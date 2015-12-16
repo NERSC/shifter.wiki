@@ -15,10 +15,12 @@ Building and installing on a Cray system requires that you install Shifter into 
 1. ./configure --prefix=/opt/shifter/udiRoot/<release> --sysconfdir=/etc/opt/shifter/udiRoot --with-json-c=/path/to/json-c --with-libcurl --with-munge [--with-slurm]
 1. make
 1. make install
+1. cd /opt/shifter/udiRoot
+1. ln -s <release> default
 
 ### Building Needed "extras" on the Cray
 1. Building kernel modules
-1. Setting up sshd
-1. Setting up modern mount command
 
-### Configuring Shifter on the Cray
+### Configuring udiRoot on the Cray
+
+
