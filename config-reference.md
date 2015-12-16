@@ -41,8 +41,36 @@ installed.  This path is used to find all needed shifter-specific utilities
 Recommended value: /opt/shifter/default
 
 ### sitePreMountHook
+Script to be run before bind-mounting the siteFs filesystems.  This script
+needs to be root owned and executable by root.  It should create any directories
+on the path to the mount point, but not the mount point itself (e.g.,
+        `mkdir -p global`
+        but not 
+        `mkdir -p global/u1`
+        if your siteFs path is /global/u1
+        )
+
+Note that the script is executed within your udiMount directory and so all your
+paths within the script should be relative to that.
+
+Recommended value: /etc/opt/nersc/udiRoot/premount.sh
+
 ### sitePostMountHook
+Script to be run after bind-mounting the siteFs filesystems.  This script
+need to be root owned and executable by root.  It should do any work required
+after performing the mounts, e.g., generating a symlink.
+
+Note that the script is executed within your udiMount directory and so all
+your paths within the script should be relative to that.
+
+Recommended value: /etc/opt/nersc/udiRoot/postmount.sh
+
 ### optUdiImage
+Absolute path to the udiImage directory to be bind-mounted onto /opt/udiImage.
+This is typically pre-built with shifter to include an sshd, but you could
+add other things if you so desire.
+
+Recommended value: /opt/shifter/udiRoot/default/deps/udiImage
 
 ### etcPath
 Absolute path to the files you want copied into /etc for every container.
