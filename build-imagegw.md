@@ -36,7 +36,7 @@ MYPYTHONPATH=${ROOT_TREE}/python_2.7.9
 wget 'https://www.python.org/ftp/python/2.7.9/Python-2.7.9.tgz'
 tar xzf Python-2.7.9.tgz
 cd Python-2.7.9/
-./configure --prefix=$MYPYTHONPATH
+./configure --prefix=${MYPYTHONPATH}
 make -j4 && make install
 cd ..
 find ./Python-2.7.9 -exec rm -rf {} \;
