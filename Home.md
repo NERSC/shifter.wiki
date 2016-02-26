@@ -10,4 +10,3 @@ Shifter is an HPC-focused implementation of Linux containers.  Shifter provides 
 * Building udiRoot on a Regular Linux cluster [build-Linux](build-Linux)
 * Setting up the Image Gateway [build-imagegw](build-imagegw)
 * Configuration File Reference [config-reference](config-reference)
-
