@@ -8,6 +8,7 @@ Building and installing on a Cray system requires that you install Shifter into 
 1. Install curl (including devel packages)
 
 For newer builds (after 2016.06) the following is also required:
+
 1. autoconf > 2.64
 1. automake > 1.10.1
 
