@@ -7,6 +7,10 @@ Building and installing on a Cray system requires that you install Shifter into 
 1. Install munge (including devel packages)
 1. Install curl (including devel packages)
 
+For newer builds (after 2016.06) the following is also required:
+1. autoconf > 2.64
+1. automake > 1.10.1
+
 ### Mainframe Build
 1. Download latest release of shifter/udiRoot and copy to /rr/current/software on your boot node
 1. Switch into xtopview
@@ -22,5 +26,4 @@ Building and installing on a Cray system requires that you install Shifter into 
 1. Building kernel modules
 
 ### Configuring udiRoot on the Cray
-
 
