@@ -50,3 +50,6 @@ tar xf ${OLDPWD}/modules.tar
 ### Enabling the ```/etc/init.d/shifter_prep``` on the compute nodes
 This script generates the proper loop devices on the compute nodes needed to create multiple containers per node. Make sure it exists on the compute nodes, it's executable and it's started at boot time. 
 
+### Configuring ```etc/udiRoot.conf```
+
+Read the and modify the file ```udiRoot.conf.example``` located on your ```etc/``` folder, as it should already have some configuration added.
