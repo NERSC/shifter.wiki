@@ -50,10 +50,3 @@ tar xf ${OLDPWD}/modules.tar
 ### Enabling the ```/etc/init.d/shifter_prep``` on the compute nodes
 This script generates the proper loop devices on the compute nodes needed to create multiple containers per node. Make sure it exists on the compute nodes, it's executable and it's started at boot time. 
 
-### Configuring udiRoot on the Cray
-1. Set the ```etc_files/passwd```, ```etc_files/group``` and ```etc_files/nsswitch.conf``` base files:
-
-   ```bash
-cp etc_files/nsswitch.conf ${SHIFTER_INSTALL_DIR}/etc_files 
-```
-1. Make sure your ```etc_files/group``` contains correct entries for groups, some LDAP implementations provide inconsistent data (i.e. your username is on groups A, B and C, but the groups file shows that your username only belongs to group C).
