@@ -12,7 +12,7 @@ For newer builds (after 2016.06) the following is also required:
 1. autoconf > 2.64
 1. automake > 1.10.1
 
-### Mainframe Build
+### Mainframe Build (CLE 5)
 1. Download latest release of shifter/udiRoot and copy to /rr/current/software on your boot node
 1. Switch into xtopview
 1. untar/decompress shifter tar
@@ -24,7 +24,25 @@ For newer builds (after 2016.06) the following is also required:
 1. ln -s <release> default
 
 ### Building Needed "extras" on the Cray
-1. Building kernel modules
+1. Building kernel modules for a compute node from an internal login node (as root)
+
+  ```bash
+cd extras
+./build_cray_kernel_modules.sh ari # by default it builds compute node packages
+cd ${SHIFTER_INSTALL_DIR}          # this is an example, it needs to be located where udiRoot.conf specifies
+mkdir -p kmod/$(uname -r |sed 's/ari_s/ari_c/g') # this is to make sure we generate the correct kernel version folder structure
+cd kmod/$(uname -r |sed 's/ari_s/ari_c/g')
+tar xf ${OLDPWD}/modules.tar
+```
+1. Optional: building kernel modules for an internal node (as root). This is only required if you wish to run shifter locally on an internal login node.
+
+  ```bash
+cd extras
+./build_cray_kernel_modules.sh ari # by default it builds compute node packages
+cd ${SHIFTER_INSTALL_DIR}          # this is an example, it needs to be located where udiRoot.conf specifies
+mkdir -p kmod/$(uname -r) 
+cd kmod/$(uname -r)
+tar xf ${OLDPWD}/modules.tar
+```
 
 ### Configuring udiRoot on the Cray
-
