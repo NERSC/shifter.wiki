@@ -1,3 +1,5 @@
+Please consult the docs in the doc directory in the repo.
+
 # Building udiRoot on a x86_64 cluster
 
 Building and installing on a x86_64 cluster requires that you install Shifter into the same path on all login and compute nodes.
